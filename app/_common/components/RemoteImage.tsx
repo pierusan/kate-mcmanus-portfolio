@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { type ComponentProps } from 'react';
+import optimizedImages from '../optimizedImages.json';
 import remoteMedia from '../remoteMedia.json';
 
 const remoteImages = remoteMedia.images;
@@ -181,7 +182,16 @@ export const remoteImageAltTexts = {
   project_vijks_21_full_masterpieces_focus:
     'Snapshots from our final exhibit, specifically the gradual reveal of The Merry Drinker (1628) by Frans Hals',
 } satisfies Partial<Record<AnyRemoteImageName, string>>;
-export type RemoteImageName = keyof typeof remoteImageAltTexts;
+
+// Only images which were resized with `npm run images` can be used
+export type RemoteImageName = keyof typeof remoteImageAltTexts &
+  keyof typeof optimizedImages;
+
+// The format that imageLoader.ts expects
+function getSource(name: RemoteImageName) {
+  const { folder, fullWidth } = optimizedImages[name];
+  return `/images/${folder}?full=${fullWidth}`;
+}
 
 export function RemoteImage({
   name,
@@ -195,15 +205,15 @@ export function RemoteImage({
   sizes: NextImageProperties['sizes'];
 } & Omit<
   NextImageProperties,
-  'src' | 'alt' | 'width' | 'height' | 'blurDataUrl' | 'sizes'
+  'src' | 'alt' | 'width' | 'height' | 'blurDataUrl' | 'sizes' | 'quality'
 >) {
-  const { width, height, blurDataURL, src } = remoteImages[name];
+  const { width, height, blurDataURL } = remoteImages[name];
   const alt = remoteImageAltTexts[name];
   const sizeProperties = fill ? { fill: true } : { width, height };
 
   return (
     <Image
-      src={decodeURIComponent(src)}
+      src={getSource(name)}
       alt={alt}
       {...sizeProperties}
       placeholder={placeholder}

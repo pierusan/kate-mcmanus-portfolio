@@ -113,6 +113,7 @@ export function ProjectCardsDesktop({ className }: { className?: string }) {
         <Image
           src={skyGlitter}
           alt="illustrated 'glitter' red stars"
+          unoptimized // SVG, so there is nothing to resize
           placeholder="empty" // no blur. It's ok if it shows up later
           sizes={`(max-width: ${mdBreakpoint}) 0px, 100vw`}
           className="max-w-[unset] shrink-0"
