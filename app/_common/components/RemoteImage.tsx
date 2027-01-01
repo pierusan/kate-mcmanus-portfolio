@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { type ComponentProps } from 'react';
-import optimizedImages from '../optimizedImages.json';
+import { optimizedImages } from '../optimizedImages';
 import remoteMedia from '../remoteMedia.json';
 
 const remoteImages = remoteMedia.images;
@@ -187,10 +187,13 @@ export const remoteImageAltTexts = {
 export type RemoteImageName = keyof typeof remoteImageAltTexts &
   keyof typeof optimizedImages;
 
+const optimizedFolder =
+  'https://storage.googleapis.com/pierre-portfolio-assets/kate-portfolio-v2/optimized';
+
 // The format that imageLoader.ts expects
 function getSource(name: RemoteImageName) {
   const { folder, fullWidth } = optimizedImages[name];
-  return `/images/${folder}?full=${fullWidth}`;
+  return `${optimizedFolder}/${folder}?full=${fullWidth}`;
 }
 
 export function RemoteImage({

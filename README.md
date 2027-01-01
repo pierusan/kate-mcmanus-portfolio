@@ -6,15 +6,21 @@ Portfolio website for Kate McManus
 
 The original images are on a public Google Cloud bucket, and listed in
 `app/_common/remoteMedia.json`. The website doesn't show these originals, which
-are heavy. It serves the resized copies in `public/images`, which are committed
-to this repository. To add or replace an image:
+are heavy. It shows resized copies, which are in the `optimized` folder of the
+same bucket. To add or replace an image:
 
-1. Upload it to the bucket, and update `remoteMedia.json`
-2. Run `npm run images -- <image name>`
-3. Commit `public/images` and `optimizedImages.json`
+1. Upload the original to the bucket, and update `remoteMedia.json`
+2. Run `npm run images -- <image name>`, which saves the copies in
+   `optimized-images`
+3. Run `npm run images:upload` to copy them to the bucket. It needs the
+   [gcloud CLI](https://cloud.google.com/sdk/docs/install), signed in with the
+   account of the bucket
+4. Commit `optimizedImages.ts`. Deploying it before the upload would show a
+   broken image
 
-Everything has to stay under 100 MB, the most that a free Vercel account can
-upload for a deployment. The images take 44 MB now.
+The name of a copy changes with its content, so browsers keep them for a year
+and never show an old one. Copies that aren't used anymore can stay in the
+bucket: older deployments still need them.
 
 Vercel used to resize the images on demand, until the free monthly allowance ran
 out in December 2026 and broke them. `next.config.mjs` has the details.

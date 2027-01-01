@@ -9,8 +9,8 @@ const nextConfig = {
     typedRoutes: true,
   },
   // Images are resized once by scripts/optimizeImages.mjs and served as plain
-  // files, instead of being optimized by Vercel on demand (which is what
-  // `next/image` does by default).
+  // files from the storage bucket, instead of being optimized by Vercel on demand
+  // (which is what `next/image` does by default).
   //
   // Don't go back to the default. In December 2026 it broke the images of the live
   // website. What happened:
@@ -27,19 +27,6 @@ const nextConfig = {
     imageSizes: smallImageWidths,
     deviceSizes: screenImageWidths,
   },
-  // The names of these files change with their content, so browsers can keep them
-  // forever
-  headers: () => [
-    {
-      source: '/images/:path*',
-      headers: [
-        {
-          key: 'Cache-Control',
-          value: 'public, max-age=31536000, immutable',
-        },
-      ],
-    },
-  ],
   webpack(config) {
     // Configures webpack to handle SVG files with SVGR. SVGR optimizes and transforms SVG files
     // into React components. See https://react-svgr.com/docs/next/
