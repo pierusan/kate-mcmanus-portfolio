@@ -199,6 +199,7 @@ function getSource(name: RemoteImageName) {
 export function RemoteImage({
   name,
   fill,
+  earlyLoading = false,
   placeholder = 'blur',
   sizes,
   ...rest
@@ -206,6 +207,22 @@ export function RemoteImage({
   name: RemoteImageName;
   // Make sizes required for good practice
   sizes: NextImageProperties['sizes'];
+  // Load the image as soon as the page opens, instead of when the user scrolls
+  // close to it.
+  //
+  // The usual advice is the opposite: load images lazily, to not download what
+  // nobody looks at. Project pages are an exception on purpose:
+  // - scrolling fast to the bottom asks for all the images at once, and the
+  //   storage bucket takes a while to answer, so the last ones would stay blurry
+  //   for a moment
+  // - they only have 8 to 23 images, 2.5 MB at most on a Retina laptop
+  // - whoever opens a project most likely wants to see its images
+  // The downside is that the image at the top shows up to 0.2 seconds later
+  // (simulated at 30 Mbps in January 2027).
+  //
+  // The large and mobile layouts of a page both contain every image, even if only
+  // one is visible. They need the same `sizes`, to not download images twice.
+  earlyLoading?: boolean;
 } & Omit<
   NextImageProperties,
   'src' | 'alt' | 'width' | 'height' | 'blurDataUrl' | 'sizes' | 'quality'
@@ -222,6 +239,7 @@ export function RemoteImage({
       placeholder={placeholder}
       blurDataURL={blurDataURL}
       sizes={sizes}
+      loading={earlyLoading ? 'eager' : undefined}
       {...rest}
     />
   );
