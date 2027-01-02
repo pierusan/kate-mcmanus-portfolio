@@ -11,7 +11,7 @@ import { type WrittenProject, projectContents } from '@/projectContents';
 import { cn, positiveModulo } from '@/helpers';
 
 export function generateStaticParams() {
-  return Object.keys(projectContents);
+  return Object.keys(projectContents).map((project) => ({ project }));
 }
 
 const nextProject = (project: WrittenProject) => {
@@ -28,21 +28,22 @@ const previousProject = (project: WrittenProject) => {
   return projectKeys[nextIndex];
 };
 
-export function ProjectPage({
+export async function ProjectPage({
   params,
 }: {
-  params: { project: WrittenProject };
+  params: Promise<{ project: WrittenProject }>;
 }) {
-  const content = projectContents[params.project];
+  const { project } = await params;
+  const content = projectContents[project];
 
   return (
     <>
       {/* PAGE LARGE */}
       <div
         className={cn(
-          'hidden lg:grid ',
-          'fixed inset-0 min-h-screen ',
-          'grid-cols-1 grid-rows-[auto_minmax(0,1fr)] ',
+          'hidden lg:grid',
+          'fixed inset-0 min-h-screen',
+          'grid-cols-1 grid-rows-[auto_minmax(0,1fr)]',
           'mx-auto max-w-screen-2xl items-center p-5 pt-[1.625rem]'
         )}
       >
@@ -73,7 +74,7 @@ export function ProjectPage({
         className={cn(
           'hidden lg:grid',
           'pointer-events-none relative w-full',
-          'grid-cols-3 gap-10 px-10 pb-5 pt-[4.8125rem]',
+          'grid-cols-3 gap-10 px-10 pt-[4.8125rem] pb-5',
           // Sometimes the left and right images are not the same size. Prevent
           // them to stretch in that case.
           'items-start'
@@ -89,20 +90,22 @@ export function ProjectPage({
         })}
         <div className="col-start-1 h-screen" />
         <ProjectFooter
-          nextProject={nextProject(params.project)}
-          previousProject={previousProject(params.project)}
+          nextProject={nextProject(project)}
+          previousProject={previousProject(project)}
         />
       </div>
 
       {/* PAGE MOBILE */}
       <main
         className={cn(
-          'grid lg:hidden ',
-          'p-5 md:p-10 ',
+          'grid lg:hidden',
+          'p-5 md:p-10',
           // Add bottom margin on small screens to reveal Next/Prev buttons
           // above fixed bottom nav
-          'mb-20 md:mb-0 ',
-          'grid-cols-2 gap-x-6 gap-y-10'
+          'mb-20 md:mb-0',
+          'grid-cols-2 gap-x-6 gap-y-10',
+          // Same as above. The black background of the shorter figure would show
+          'items-start'
         )}
       >
         <ProjectHeader />
@@ -134,8 +137,8 @@ export function ProjectPage({
           return <ProjectMedia key={image.name} {...image} />;
         })}
         <ProjectFooter
-          nextProject={nextProject(params.project)}
-          previousProject={previousProject(params.project)}
+          nextProject={nextProject(project)}
+          previousProject={previousProject(project)}
         />
       </main>
       {/* Only show bottom nav on small or touch screens like for the homepage */}

@@ -6,10 +6,10 @@ export function ContactInfoDesktop({ className }: { className?: string }) {
   return (
     <address
       className={cn(
-        'absolute right-5 top-5 z-50 ',
-        'text-4xl font-bold not-italic ',
+        'absolute top-5 right-5 z-50',
+        'text-4xl font-bold not-italic',
         // Rotate vertically
-        '[transform-origin:left_top] [transform:translateX(100%)_rotate(90deg)] ',
+        '[transform-origin:left_top] [transform:translateX(100%)_rotate(90deg)]',
         className
       )}
     >
@@ -22,9 +22,9 @@ export function ContactInfoDesktop({ className }: { className?: string }) {
                 rel="noreferrer"
                 href={url}
                 className={cn(
-                  'border border-black py-5 text-center ',
+                  'border py-5 text-center',
                   // Reveal border on hover
-                  'border-opacity-0 hover:border-opacity-100',
+                  'border-transparent hover:border-black',
                   // Set explicit line height to prevent layout shift when changing
                   // font on flip
                   '[line-height:1.8056em] [&>*]:[line-height:0]'
