@@ -1,4 +1,10 @@
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import { screenImageWidths, smallImageWidths } from './imageWidths.mjs';
+
+// Since version 20, Node gives up on a connection that takes more than 250 ms when
+// a website has several addresses. That was sometimes too short for downloading
+// the fonts from Google, and made the build on Vercel fail.
+setDefaultAutoSelectFamilyAttemptTimeout(5000);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
