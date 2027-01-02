@@ -21,8 +21,8 @@ if (
   breakpoints.lg &&
   breakpoints['2xl']
 ) {
-  smallImageSizes = `(max-width: ${breakpoints.lg}) 50vw, max-width: ${breakpoints['2xl']}) 33vw, calc(${breakpoints['2xl']}*0.33)`;
-  mediumImageSizes = `(max-width: ${breakpoints.lg}) 100vw, max-width: ${breakpoints['2xl']}) 66vw, calc(${breakpoints['2xl']}*0.66)`;
+  smallImageSizes = `(max-width: ${breakpoints.lg}) 50vw, (max-width: ${breakpoints['2xl']}) 33vw, calc(${breakpoints['2xl']}*0.33)`;
+  mediumImageSizes = `(max-width: ${breakpoints.lg}) 100vw, (max-width: ${breakpoints['2xl']}) 66vw, calc(${breakpoints['2xl']}*0.66)`;
   largeImageSizes = `(max-width: ${breakpoints['2xl']}) 100vw, ${breakpoints['2xl']}`;
 } else {
   console.error('Could not retrieve breakpoints from tailwind config');
@@ -99,6 +99,7 @@ export function ProjectImage({
       <RemoteImage
         className={cn('w-full')}
         name={name}
+        earlyLoading
         priority={priority}
         sizes={sizes}
       />

@@ -2,12 +2,17 @@
   "name": "kate-mcmanus-portfolio",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "dev:reset-cache": "rm -rf .next && next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "images": "node scripts/optimizeImages.mjs",
+    "images:upload": "gcloud storage rsync --recursive --cache-control='public, max-age=31536000, immutable' --content-type=image/webp optimized-images gs://pierre-portfolio-assets/kate-portfolio-v2/optimized",
     "deploy:preview": "vercel",
     "deploy:production": "vercel --prod"
   },

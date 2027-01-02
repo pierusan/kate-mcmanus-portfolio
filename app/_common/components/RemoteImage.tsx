@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { type ComponentProps } from 'react';
+import { optimizedImages } from '../optimizedImages';
 import remoteMedia from '../remoteMedia.json';
 
 const remoteImages = remoteMedia.images;
@@ -181,11 +182,24 @@ export const remoteImageAltTexts = {
   project_vijks_21_full_masterpieces_focus:
     'Snapshots from our final exhibit, specifically the gradual reveal of The Merry Drinker (1628) by Frans Hals',
 } satisfies Partial<Record<AnyRemoteImageName, string>>;
-export type RemoteImageName = keyof typeof remoteImageAltTexts;
+
+// Only images which were resized with `npm run images` can be used
+export type RemoteImageName = keyof typeof remoteImageAltTexts &
+  keyof typeof optimizedImages;
+
+const optimizedFolder =
+  'https://storage.googleapis.com/pierre-portfolio-assets/kate-portfolio-v2/optimized';
+
+// The format that imageLoader.ts expects
+function getSource(name: RemoteImageName) {
+  const { folder, fullWidth } = optimizedImages[name];
+  return `${optimizedFolder}/${folder}?full=${fullWidth}`;
+}
 
 export function RemoteImage({
   name,
   fill,
+  earlyLoading = false,
   placeholder = 'blur',
   sizes,
   ...rest
@@ -193,22 +207,39 @@ export function RemoteImage({
   name: RemoteImageName;
   // Make sizes required for good practice
   sizes: NextImageProperties['sizes'];
+  // Load the image as soon as the page opens, instead of when the user scrolls
+  // close to it.
+  //
+  // The usual advice is the opposite: load images lazily, to not download what
+  // nobody looks at. Project pages are an exception on purpose:
+  // - scrolling fast to the bottom asks for all the images at once, and the
+  //   storage bucket takes a while to answer, so the last ones would stay blurry
+  //   for a moment
+  // - they only have 8 to 23 images, 2.5 MB at most on a Retina laptop
+  // - whoever opens a project most likely wants to see its images
+  // The downside is that the image at the top shows up to 0.2 seconds later
+  // (simulated at 30 Mbps in January 2027).
+  //
+  // The large and mobile layouts of a page both contain every image, even if only
+  // one is visible. They need the same `sizes`, to not download images twice.
+  earlyLoading?: boolean;
 } & Omit<
   NextImageProperties,
-  'src' | 'alt' | 'width' | 'height' | 'blurDataUrl' | 'sizes'
+  'src' | 'alt' | 'width' | 'height' | 'blurDataUrl' | 'sizes' | 'quality'
 >) {
-  const { width, height, blurDataURL, src } = remoteImages[name];
+  const { width, height, blurDataURL } = remoteImages[name];
   const alt = remoteImageAltTexts[name];
   const sizeProperties = fill ? { fill: true } : { width, height };
 
   return (
     <Image
-      src={decodeURIComponent(src)}
+      src={getSource(name)}
       alt={alt}
       {...sizeProperties}
       placeholder={placeholder}
       blurDataURL={blurDataURL}
       sizes={sizes}
+      loading={earlyLoading ? 'eager' : undefined}
       {...rest}
     />
   );
