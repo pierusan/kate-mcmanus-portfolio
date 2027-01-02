@@ -15,7 +15,7 @@ function ScrollCTA({ className }: { className?: string }) {
         className
       )}
     >
-      <p className={cn('text-xs font-bold [line-height:1em]')}>SCROLL</p>
+      <p className={cn('text-xs [line-height:1em] font-bold')}>SCROLL</p>
       <svg
         className={styles['animated-arrow']}
         width="15"
@@ -105,7 +105,7 @@ export function ScrollDivTouchScreen({ className }: { className?: string }) {
         'fixed inset-0 overflow-y-scroll',
         // We add a small gap to the top of the page to prevent the address bar
         // from collapsing on mobile which has a bit of a jarring effect
-        'top-[1px] ',
+        'top-[1px]',
         // Hide scrollbar to keep the surprise, and for a cleaner look
         '[-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden',
         className

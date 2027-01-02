@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import resolveConfig from 'tailwindcss/resolveConfig';
 import { UlAwareOfWindowWidth } from './UlAwareOfWindowWidth';
 import { ProjectIllustration } from './ProjectIllustration';
 import { ProjectIllustrationClickArea } from './ProjectIllustrationClickArea';
@@ -10,7 +9,7 @@ import { RemoteImage } from '@/components/RemoteImage';
 import { cn } from '@/helpers';
 import tailwindConfig from '@configs/tailwind.config';
 
-const mdBreakpoint = resolveConfig(tailwindConfig).theme?.screens.md;
+const mdBreakpoint = tailwindConfig.theme.screens.md;
 
 export function ProjectCardsDesktop({ className }: { className?: string }) {
   return (
@@ -20,12 +19,12 @@ export function ProjectCardsDesktop({ className }: { className?: string }) {
       className={cn(
         'relative',
         // Anchor all the illustrations on the top left of the area to properly apply their transforms
-        '[&>li>div]:absolute [&>li]:absolute',
+        '[&>li]:absolute [&>li>div]:absolute',
         // Hide all svgs until window width is set to prevent confusion
         'opacity-[calc(var(--window-width,0)/var(--window-width,1))]',
         // Only specified areas are hoverable and clickable
         '[&_*]:pointer-events-none',
-        '[&_*.card-click-area]:cursor-pointer [&_*.card-click-area]:[pointer-events:all]',
+        '[&_*.card-click-area]:[pointer-events:all] [&_*.card-click-area]:cursor-pointer',
         // By default hide the color and outline versions
         '[&_:is(.project-card-highlight,.project-card-outline,.project-card-click-area)]:opacity-0',
         // On hover reveal the highlighted svg for the illustration hovered, and
@@ -92,7 +91,7 @@ export function ProjectCardsDesktop({ className }: { className?: string }) {
       <div
         className={cn(
           'clouds-background pointer-events-none opacity-0',
-          'fixed left-0 top-0 -z-10 h-screen w-screen'
+          'fixed top-0 left-0 -z-10 h-screen w-screen'
         )}
       >
         <RemoteImage
@@ -106,7 +105,7 @@ export function ProjectCardsDesktop({ className }: { className?: string }) {
       <div
         className={cn(
           'clouds-background pointer-events-none opacity-0',
-          'fixed left-0 top-0 z-20 w-screen',
+          'fixed top-0 left-0 z-20 w-screen',
           'flex justify-center'
         )}
       >
@@ -122,7 +121,7 @@ export function ProjectCardsDesktop({ className }: { className?: string }) {
       <div
         className={cn(
           'checkers-background pointer-events-none opacity-0',
-          'fixed left-0 top-0 z-10 h-screen w-screen',
+          'fixed top-0 left-0 z-10 h-screen w-screen',
           'flex flex-col justify-between'
         )}
       >

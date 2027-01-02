@@ -1,4 +1,3 @@
-import resolveConfig from 'tailwindcss/resolveConfig';
 import { ProjectFigure } from './ProjectFigure';
 import {
   RemoteImage,
@@ -8,25 +7,12 @@ import {
 import { cn } from '@/helpers';
 import tailwindConfig from '@configs/tailwind.config';
 
-let smallImageSizes: string | undefined,
-  mediumImageSizes: string | undefined,
-  largeImageSizes: string | undefined;
-
 // Compute image responsive sizes in advance. This is helpful to tell Next the
 // srcset of images to create and then tell the browser when to use them
-const breakpoints = resolveConfig(tailwindConfig).theme?.screens;
-if (
-  breakpoints &&
-  !Array.isArray(breakpoints) &&
-  breakpoints.lg &&
-  breakpoints['2xl']
-) {
-  smallImageSizes = `(max-width: ${breakpoints.lg}) 50vw, (max-width: ${breakpoints['2xl']}) 33vw, calc(${breakpoints['2xl']}*0.33)`;
-  mediumImageSizes = `(max-width: ${breakpoints.lg}) 100vw, (max-width: ${breakpoints['2xl']}) 66vw, calc(${breakpoints['2xl']}*0.66)`;
-  largeImageSizes = `(max-width: ${breakpoints['2xl']}) 100vw, ${breakpoints['2xl']}`;
-} else {
-  console.error('Could not retrieve breakpoints from tailwind config');
-}
+const breakpoints = tailwindConfig.theme.screens;
+const smallImageSizes = `(max-width: ${breakpoints.lg}) 50vw, (max-width: ${breakpoints['2xl']}) 33vw, calc(${breakpoints['2xl']}*0.33)`;
+const mediumImageSizes = `(max-width: ${breakpoints.lg}) 100vw, (max-width: ${breakpoints['2xl']}) 66vw, calc(${breakpoints['2xl']}*0.66)`;
+const largeImageSizes = `(max-width: ${breakpoints['2xl']}) 100vw, ${breakpoints['2xl']}`;
 
 export type ImageAlignment = 'full' | 'left' | 'right' | 'sideA' | 'sideB';
 

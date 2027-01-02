@@ -1,6 +1,23 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@config '../tailwind.config.ts';
+
+@theme {
+  /* Only use the breakpoints of the config */
+  --breakpoint-*: initial;
+
+  /* Like in Tailwind 3. They would otherwise change with the font size of the
+     elements inside, which use many different fonts and sizes */
+  --text-xs--line-height: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-4xl--line-height: 2.5rem;
+}
+
+/* Devices with a mouse, and touch screens */
+@custom-variant fine (@media (pointer: fine));
+@custom-variant coarse (@media (pointer: coarse));
 
 @layer base {
   /* Modal dialogs prevent interacting with the page below, but not scrolling
@@ -9,5 +26,11 @@
   */
   html:has(dialog[open]:modal) {
     overflow: hidden;
+  }
+
+  /* Like in Tailwind 3 */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
   }
 }

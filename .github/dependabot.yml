@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # Check the npm registry for updates every week
+  - package-ecosystem: 'npm'
+    # Look for `package.json` and `lock` files in the `root` directory
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    # Prevent too many PRs from dependabot but keep major bumps as individual
+    # PRs so breaking changes can be reviewed appropriately
+    groups:
+      npm-minors-and-patches:
+        update-types:
+          - 'minor'
+          - 'patch'
+    ignore:
+      # Limited by eslint-config-next and its plugins
+      - dependency-name: 'eslint'
+        versions: ['>=10']
+      - dependency-name: '@eslint/js'
+        versions: ['>=10']
+      - dependency-name: 'eslint-plugin-unicorn'
+        versions: ['>=66']
+      - dependency-name: 'typescript'
+        versions: ['>=6.1']
