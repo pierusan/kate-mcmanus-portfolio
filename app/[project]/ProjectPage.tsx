@@ -102,7 +102,9 @@ export function ProjectPage({
           // Add bottom margin on small screens to reveal Next/Prev buttons
           // above fixed bottom nav
           'mb-20 md:mb-0 ',
-          'grid-cols-2 gap-x-6 gap-y-10'
+          'grid-cols-2 gap-x-6 gap-y-10',
+          // Same as above. The black background of the shorter figure would show
+          'items-start'
         )}
       >
         <ProjectHeader />
