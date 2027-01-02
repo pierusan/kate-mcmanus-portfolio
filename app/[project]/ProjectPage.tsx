@@ -11,7 +11,7 @@ import { type WrittenProject, projectContents } from '@/projectContents';
 import { cn, positiveModulo } from '@/helpers';
 
 export function generateStaticParams() {
-  return Object.keys(projectContents);
+  return Object.keys(projectContents).map((project) => ({ project }));
 }
 
 const nextProject = (project: WrittenProject) => {
@@ -28,12 +28,13 @@ const previousProject = (project: WrittenProject) => {
   return projectKeys[nextIndex];
 };
 
-export function ProjectPage({
+export async function ProjectPage({
   params,
 }: {
-  params: { project: WrittenProject };
+  params: Promise<{ project: WrittenProject }>;
 }) {
-  const content = projectContents[params.project];
+  const { project } = await params;
+  const content = projectContents[project];
 
   return (
     <>
@@ -89,8 +90,8 @@ export function ProjectPage({
         })}
         <div className="col-start-1 h-screen" />
         <ProjectFooter
-          nextProject={nextProject(params.project)}
-          previousProject={previousProject(params.project)}
+          nextProject={nextProject(project)}
+          previousProject={previousProject(project)}
         />
       </div>
 
@@ -136,8 +137,8 @@ export function ProjectPage({
           return <ProjectMedia key={image.name} {...image} />;
         })}
         <ProjectFooter
-          nextProject={nextProject(params.project)}
-          previousProject={previousProject(params.project)}
+          nextProject={nextProject(project)}
+          previousProject={previousProject(project)}
         />
       </main>
       {/* Only show bottom nav on small or touch screens like for the homepage */}

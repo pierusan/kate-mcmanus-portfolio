@@ -1,4 +1,3 @@
-/* eslint-disable unicorn/number-literal-case */
 /* eslint-disable unicorn/prefer-string-replace-all */
 import { useEffect, useState } from 'react';
 import { usePercentCharactersFlipped } from './usePercentCharactersFlipped';

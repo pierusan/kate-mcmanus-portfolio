@@ -1,4 +1,3 @@
-/* eslint-disable react/jsx-key */
 import { type ComponentProps, type ReactElement } from 'react';
 import { ProjectImage } from '../[project]/ProjectImage';
 import { ProjectVideo } from '../[project]/ProjectVideo';
